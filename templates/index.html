@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- server-rendered data (keeps JS syntactically valid for editors/parsers) -->
+<div id="page-data"
+         data-vegetables='{{ total_vegetables|tojson }}'
+         data-suppliers='{{ total_suppliers|tojson }}'
+         data-purchases='{{ total_purchases|tojson }}'
+         data-sales='{{ total_sales|tojson }}'></div>
+
+<script>
+    (function(){
+        const el = document.getElementById('page-data');
+        const safeParse = (s) => { try { return JSON.parse(s); } catch (e) { return null; } };
+        const totalVegetables = safeParse(el.dataset.vegetables || 'null');
+        const totalSuppliers  = safeParse(el.dataset.suppliers  || 'null');
+        const totalPurchases  = safeParse(el.dataset.purchases  || 'null');
+        const totalSales      = safeParse(el.dataset.sales      || 'null');
+
+        // expose for other scripts (or replace with local usage)
+        window.PAGE_TOTALS = { totalVegetables, totalSuppliers, totalPurchases, totalSales };
+    })();
+</script>
+
+<h1>Welcome to Vegetable Inventory Management System</h1>
+
+<hr>
+
+<h2>Dashboard</h2>
+<h2>Inventory Overview</h2>
+
+<canvas id="inventoryChart"></canvas>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+    <div style="border:1px solid black; padding:20px; width:200px;">
+        <h3>🥬 Vegetables</h3>
+        <h2>{{ total_vegetables }}</h2>
+    </div>
+    <div style="border:1px solid black; padding:20px; width:200px;">
+        <h3>🚚 Suppliers</h3>
+        <h2>{{ total_suppliers }}</h2>
+    </div>
+    <div style="border:1px solid black; padding:20px; width:200px;">
+        <h3>📦 Purchases</h3>
+        <h2>{{ total_purchases }}</h2>
+    </div>
+    <div style="border:1px solid black; padding:20px; width:200px;">
+        <h3>💰 Sales</h3>
+        <h2>{{ total_sales }}</h2>
+    </div>
+</div>
+
+<hr>
+
+<h2>Quick Links</h2>
+
+<a href="/vegetables">Manage Vegetables</a><br><br>
+<a href="/suppliers">Manage Suppliers</a><br><br>
+<a href="/purchases">Manage Purchases</a><br><br>
+<a href="/sales">Manage Sales</a><br><br>
+<a href="/reports">View Reports</a>
+
+               
+
+{% endblock %}

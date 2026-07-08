@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<h1>Vegetable Management</h1>
+
+<hr>
+
+<h2>Add Vegetable</h2>
+
+<form action="/add_vegetable" 
+      method="POST"
+      onsubmit="return validateVegetableForm();">
+
+<label for="vegetable-name">Vegetable Name</label><br>
+<input type="text" id="vegetable-name" name="vegetable_name" placeholder="Enter vegetable name"><br><br>
+
+<label for="category">Category</label><br>
+<input type="text" id="category" name="category" placeholder="Enter category"><br><br>
+
+<label for="purchase-price">Purchase Price</label><br>
+<input type="number" id="purchase-price" name="purchase_price" placeholder="Enter purchase price"><br><br>
+
+<label for="selling-price">Selling Price</label><br>
+<input type="number" id="selling-price" name="selling_price" placeholder="Enter selling price"><br><br>
+
+<label for="quantity">Quantity</label><br>
+<input type="number" id="quantity" name="quantity" placeholder="Enter quantity"><br><br>
+
+<label for="unit">Unit</label><br>
+<input type="text" id="unit" name="unit" placeholder="Enter unit"><br><br>
+
+<label for="supplier-id">Supplier ID</label><br>
+<input type="number" id="supplier-id" name="supplier_id" placeholder="Enter supplier ID"><br><br>
+
+<label for="expiry-date">Expiry Date</label><br>
+<input type="date" id="expiry-date" name="expiry_date" placeholder="Enter expiry date"><br><br>
+
+<button type="submit">Add Vegetable</button>
+
+</form>
+<hr>
+<h2>Vegetable List</h2>
+
+<input type="text" 
+       id="searchBox" 
+       placeholder="Search vegetable..."
+       onkeyup="searchVegetable()">
+<br><br>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Purchase Price</th>
+    <th>Selling Price</th>
+    <th>Quantity</th>
+    <th>Unit</th>
+    <th>Supplier ID</th>
+    <th>Expiry Date</th>
+    <th>Action</th>
+</tr>
+
+{% for veg in vegetables %}
+
+<tr>
+
+<td>{{ veg[0] }}</td>
+<td>{{ veg[1] }}</td>
+<td>{{ veg[2] }}</td>
+<td>{{ veg[3] }}</td>
+<td>{{ veg[4] }}</td>
+<td>{{ veg[5] }}</td>
+<td>{{ veg[6] }}</td>
+<td>{{ veg[7] }}</td>
+<td>{{ veg[8] }}</td>
+<td>
+    <a href="/edit_vegetable/{{ veg[0] }}">
+    Edit
+</a>
+
+    |<a href="/delete_vegetable/{{ veg[0] }}" 
+   onclick="return confirmDelete();">
+    Delete
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
+
+

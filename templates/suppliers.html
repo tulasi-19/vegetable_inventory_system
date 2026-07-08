@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<h1>Supplier Management</h1>
+
+<hr>
+
+<h2>Add Supplier</h2>
+
+<form action="/add_supplier" method="POST">
+
+<label for="supplier_name">Supplier Name</label><br>
+<input type="text" id="supplier_name" name="supplier_name" placeholder="Enter supplier name"><br><br>
+
+<label for="phone">Phone</label><br>
+<input type="text" id="phone" name="phone" placeholder="Enter phone number"><br><br>
+
+<label for="address">Address</label><br>
+<input type="text" id="address" name="address" placeholder="Enter address"><br><br>
+
+<button type="submit">Add Supplier</button>
+
+</form>
+
+
+<hr>
+
+<h2>Supplier List</h2>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Address</th>
+    <th>Action</th>
+</tr>
+
+
+{% for supplier in suppliers %}
+
+<tr>
+
+<td>{{ supplier[0] }}</td>
+<td>{{ supplier[1] }}</td>
+<td>{{ supplier[2] }}</td>
+<td>{{ supplier[3] }}</td>
+
+<td>
+    <a href="/edit_supplier/{{ supplier[0] }}"
+   onclick="return confirmEdit();">
+    Edit
+</a>
+    |
+    <a href="/delete_supplier/{{ supplier[0] }}"
+   onclick="return confirmDelete();">
+    Delete
+</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
+

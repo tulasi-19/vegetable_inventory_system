@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Vegetable Inventory Reports</h1>
+
+<hr>
+
+<h2>Stock Report</h2>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>Vegetable ID</th>
+    <th>Name</th>
+    <th>Quantity</th>
+    <th>Unit</th>
+</tr>
+
+{% for veg in stock %}
+
+<tr>
+    <td>{{ veg[0] }}</td>
+    <td>{{ veg[1] }}</td>
+    <td>{{ veg[2] }}</td>
+    <td>{{ veg[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+<hr>
+
+<h2>Low Stock Alert</h2>
+
+<table border="1" cellpadding="8">
+
+<tr>
+    <th>Vegetable Name</th>
+    <th>Quantity</th>
+</tr>
+
+
+{% for veg in low_stock %}
+
+<tr>
+    <td>{{ veg[0] }}</td>
+    <td>{{ veg[1] }}</td>
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+
+<hr>
+
+<h2>Sales Summary</h2>
+
+<h3>
+Total Sales: {{ total_sales }}
+</h3>
+
+
+<h2>Purchase Summary</h2>
+
+<h3>
+Total Purchase: {{ total_purchase }}
+</h3>
+
+
+<h2>Profit</h2>
+
+<h3>
+Profit: {{ profit }}
+</h3>
+
+
+{% endblock %}
